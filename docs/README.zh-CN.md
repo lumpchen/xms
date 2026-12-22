@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../app/src-tauri/icons/icon.png" alt="xms 图标" width="112" />
+</p>
+
 # xms
 
 **离线桌面文档助手**：把本机文件夹里的 PDF、Word、PPT、Excel、图片和文本收进一个本地索引，支持搜索、标签、预览、文本查找、问答、直接编辑、PDF 可见/隐形水印与泄露追溯。
@@ -6,7 +10,11 @@
 
 同时也支持可选的在线 LLM API：只有当你主动选择在线模型进行问答时，问题文本和检索到的文档片段才会发送到你配置的 API 地址；使用本地模型或其余所有功能时，数据始终留在本机。
 
+**下载：** [macOS Apple Silicon (arm64)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel (x64)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [全部发布版本](https://github.com/lumpchen/xms/releases)
+
 简体中文 | [English](../README.md)
+
+![xms 界面截图](xms_cn.png)
 
 ---
 
@@ -151,8 +159,16 @@ cargo run -p xms-cli -- trace 截图.png                          # 从泄露截
 
 ## 下载安装
 
-- 预编译安装包发布在项目的 **Releases / 发布页面**：Windows 下载 `.msi` 或 `-setup.exe`（NSIS）安装包；macOS 下载 `.dmg` 或 `.app`。
-- 如果发布页暂无对应平台的安装包，可以按下面步骤从源码编译。
+预编译安装包发布在项目的 [GitHub Releases](https://github.com/lumpchen/xms/releases) 页面：
+
+| 平台 | 下载 |
+|---|---|
+| macOS 13.4+（Apple Silicon / arm64，内置 PaddleOCR） | [xms_0.1.0_aarch64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) |
+| macOS 13.4+（Intel / x86_64，使用 Tesseract 后备 OCR） | [xms_0.1.0_x64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) |
+| 全部发布版本 / Release 说明 | [GitHub Releases](https://github.com/lumpchen/xms/releases) |
+
+- 当前安装包未做 Apple 公证，首次打开如被 macOS 拦截，可右键选择“打开”，或在“系统设置 → 隐私与安全性”中允许打开。
+- Windows 和 Linux 安装包暂未发布，可按下面步骤从源码编译。
 - 数据位置：
   - Windows：`%APPDATA%\com.xms.app\library.db`
   - macOS：`~/Library/Application Support/com.xms.app/library.db`

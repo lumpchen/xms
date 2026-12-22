@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="app/src-tauri/icons/icon.png" alt="xms icon" width="112" />
+</p>
+
 # xms
 
 **Offline desktop document assistant**: collect PDFs, Word, PowerPoint, Excel, images and text from local folders into a local index. Search, tag, preview, find text, ask questions, edit documents directly, add visible/invisible PDF watermarks and trace leaks.
@@ -6,7 +10,11 @@
 
 Online LLM APIs are supported as an **optional** choice for Q&A. When you choose an online model, your question and the retrieved document passages are uploaded to that API endpoint; local models and all other features stay completely offline.
 
+**Download:** [macOS Apple Silicon (arm64)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel (x64)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [All releases](https://github.com/lumpchen/xms/releases)
+
 [简体中文](docs/README.zh-CN.md) | English
+
+![xms screenshot](docs/xms_en.png)
 
 ---
 
@@ -151,8 +159,16 @@ cargo run -p xms-cli -- trace screenshot.png                         # trace a l
 
 ## Download and install
 
-- Prebuilt installers are published on the project's **Releases** page: on Windows download the `.msi` or `-setup.exe` (NSIS) installer; on macOS download the `.dmg` or `.app`.
-- If no installer is available for your platform yet, build from source using the steps below.
+Prebuilt installers are published on the project's Releases page:
+
+| Platform | Download |
+|---|---|
+| macOS 13.4+ (Apple Silicon / arm64, includes PaddleOCR) | [xms_0.1.0_aarch64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) |
+| macOS 13.4+ (Intel / x86_64, Tesseract OCR fallback) | [xms_0.1.0_x64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) |
+| All releases / release notes | [GitHub Releases](https://github.com/lumpchen/xms/releases) |
+
+- The builds are not notarised; if macOS blocks the first launch, right-click the app and choose **Open**, or allow it in **System Settings → Privacy & Security**.
+- Windows and Linux installers are not published yet; build from source using the steps below.
 - Data locations:
   - Windows: `%APPDATA%\com.xms.app\library.db`
   - macOS: `~/Library/Application Support/com.xms.app/library.db`
