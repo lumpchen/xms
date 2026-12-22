@@ -10,7 +10,7 @@
 
 同时也支持可选的在线 LLM API：只有当你主动选择在线模型进行问答时，问题文本和检索到的文档片段才会发送到你配置的 API 地址；使用本地模型或其余所有功能时，数据始终留在本机。
 
-**下载：** [macOS Apple Silicon (arm64)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel (x64)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [全部发布版本](https://github.com/lumpchen/xms/releases)
+**下载：** [macOS Apple Silicon](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [Windows x64 (.exe)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) · [Windows x64 (.msi)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) · [全部发布版本](https://github.com/lumpchen/xms/releases)
 
 简体中文 | [English](../README.md)
 
@@ -165,10 +165,12 @@ cargo run -p xms-cli -- trace 截图.png                          # 从泄露截
 |---|---|
 | macOS 13.4+（Apple Silicon / arm64，内置 PaddleOCR） | [xms_0.1.0_aarch64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) |
 | macOS 13.4+（Intel / x86_64，使用 Tesseract 后备 OCR） | [xms_0.1.0_x64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) |
+| Windows x64（NSIS 安装包，内置 PaddleOCR） | [xms_0.1.0_x64-setup.exe](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) |
+| Windows x64（MSI 安装包，内置 PaddleOCR） | [xms_0.1.0_x64_en-US.msi](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) |
 | 全部发布版本 / Release 说明 | [GitHub Releases](https://github.com/lumpchen/xms/releases) |
 
-- 当前安装包未做 Apple 公证，首次打开如被 macOS 拦截，可右键选择“打开”，或在“系统设置 → 隐私与安全性”中允许打开。
-- Windows 和 Linux 安装包暂未发布，可按下面步骤从源码编译。
+- macOS 安装包未做 Apple 公证，首次打开如被 macOS 拦截，可右键选择“打开”，或在“系统设置 → 隐私与安全性”中允许打开。
+- Linux 安装包暂未发布，可按下面步骤从源码编译。
 - 数据位置：
   - Windows：`%APPDATA%\com.xms.app\library.db`
   - macOS：`~/Library/Application Support/com.xms.app/library.db`

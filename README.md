@@ -10,7 +10,7 @@
 
 Online LLM APIs are supported as an **optional** choice for Q&A. When you choose an online model, your question and the retrieved document passages are uploaded to that API endpoint; local models and all other features stay completely offline.
 
-**Download:** [macOS Apple Silicon (arm64)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel (x64)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [All releases](https://github.com/lumpchen/xms/releases)
+**Download:** [macOS Apple Silicon](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [Windows x64 (.exe)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) · [Windows x64 (.msi)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) · [All releases](https://github.com/lumpchen/xms/releases)
 
 [简体中文](docs/README.zh-CN.md) | English
 
@@ -165,10 +165,12 @@ Prebuilt installers are published on the project's Releases page:
 |---|---|
 | macOS 13.4+ (Apple Silicon / arm64, includes PaddleOCR) | [xms_0.1.0_aarch64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) |
 | macOS 13.4+ (Intel / x86_64, Tesseract OCR fallback) | [xms_0.1.0_x64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) |
+| Windows x64 (NSIS installer, includes PaddleOCR) | [xms_0.1.0_x64-setup.exe](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) |
+| Windows x64 (MSI installer, includes PaddleOCR) | [xms_0.1.0_x64_en-US.msi](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) |
 | All releases / release notes | [GitHub Releases](https://github.com/lumpchen/xms/releases) |
 
-- The builds are not notarised; if macOS blocks the first launch, right-click the app and choose **Open**, or allow it in **System Settings → Privacy & Security**.
-- Windows and Linux installers are not published yet; build from source using the steps below.
+- The macOS builds are not notarised; if macOS blocks the first launch, right-click the app and choose **Open**, or allow it in **System Settings → Privacy & Security**.
+- Linux installers are not published yet; build from source using the steps below.
 - Data locations:
   - Windows: `%APPDATA%\com.xms.app\library.db`
   - macOS: `~/Library/Application Support/com.xms.app/library.db`
