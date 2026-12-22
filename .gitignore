@@ -1,0 +1,64 @@
+# build outputs and dependencies
+target/
+node_modules/
+dist/
+.build-tools/
+
+# local databases and logs
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# secrets, local config and OS noise
+.DS_Store
+**/.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local patched third-party sources needed to build xms:
+# keep only the crates that Cargo.toml / DeckCraft actually reference, and never
+# commit local config, credentials, docs, CI or unrelated crates.
+craft/*
+!craft/craft-libs-xms/
+craft/craft-libs-xms/*
+!craft/craft-libs-xms/Cargo.toml
+!craft/craft-libs-xms/Cargo.lock
+!craft/craft-libs-xms/LICENSE-APACHE
+!craft/craft-libs-xms/LICENSE-MIT
+!craft/craft-libs-xms/NOTICE
+!craft/craft-libs-xms/ATTRIBUTION.md
+!craft/craft-libs-xms/crates/
+craft/craft-libs-xms/crates/*
+!craft/craft-libs-xms/crates/cfb/
+!craft/craft-libs-xms/crates/drawingml/
+!craft/craft-libs-xms/crates/opc/
+!craft/craft-libs-xms/crates/pptx/
+!craft/craft-libs-xms/crates/xml/
+!craft/craft-libs-xms/crates/zip/
+
+!craft/deckcraft-xms/
+craft/deckcraft-xms/*
+!craft/deckcraft-xms/Cargo.toml
+!craft/deckcraft-xms/Cargo.lock
+!craft/deckcraft-xms/LICENSE-APACHE
+!craft/deckcraft-xms/LICENSE-MIT
+!craft/deckcraft-xms/NOTICE
+!craft/deckcraft-xms/ATTRIBUTION.md
+!craft/deckcraft-xms/rustfmt.toml
+!craft/deckcraft-xms/crates/
+craft/deckcraft-xms/crates/*
+!craft/deckcraft-xms/crates/anim/
+!craft/deckcraft-xms/crates/color/
+!craft/deckcraft-xms/crates/fonts/
+!craft/deckcraft-xms/crates/geom/
+!craft/deckcraft-xms/crates/model/
+!craft/deckcraft-xms/crates/pdf/
+!craft/deckcraft-xms/crates/pptx/
+!craft/deckcraft-xms/crates/render/
+!craft/deckcraft-xms/crates/text/

@@ -1,0 +1,78 @@
+[workspace]
+resolver = "2"
+members = ["crates/xms-core", "crates/xms-cli", "app/src-tauri"]
+# third-party source checkouts: path dependencies, not members
+exclude = ["craft"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.95"
+
+# No `panic = "abort"`: scanning relies on catch_unwind to contain crashes in document parsers.
+# Debug builds run the document renderers (craft-pdf, deckcraft, wordcraft…) unoptimised, which makes
+# page renders many times slower. Optimise dependencies only; our own crates keep fast incremental builds.
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
+
+# Third-party Rust sources are pinned by commit, so every build is reproducible and nothing
+# depends on a checkout in a particular folder. Bump a pin together with a full test run.
+[workspace.dependencies]
+craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841", features = ["raster"] }
+pdfcraft-organize = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
+pdfcraft-edit = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
+pdfcraft-create = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
+pdfcraft-engine = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
+pdfcraft-model = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
+pdfcraft-cos = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
+wordcraft-doc = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
+wordcraft-docx = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
+wordcraft-layout = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
+wordcraft-fonts = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
+wordcraft-pdf = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
+wordcraft-render = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
+deckcraft-model = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
+deckcraft-pptx = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
+deckcraft-fonts = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
+deckcraft-pdf = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
+deckcraft-render = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
+deckcraft-text = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
+deckcraft-anim = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
+deckcraft-color = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
+gridcraft-engine = { git = "https://github.com/storytold/gridcraft", rev = "4d18aaad118ae21aee25f0e5a964af09d77e3bf9" }
+
+# craft-pdf's reader/rasteriser need the patched hayro trees vendored in craft-libs
+# (Cargo ignores dependency-local patches, so they are repeated here). Same rev as craft-pdf.
+[patch.crates-io]
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+hayro-cmap = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+hayro-postscript = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+vello_common = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+vello_cpu = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+kurbo = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+# PDF authoring (wordcraft-pdf, deckcraft-pdf) needs craft-libs' patched krilla and linesweeper as well
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+linesweeper = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841" }
+
+# --- xms render port ---
+# DeckCraft with the xms render changes (branch xms-render-port, on top of 0bc288e), kept inside this folder
+# (craft/deckcraft-xms) so the project builds from a copy of this folder alone.
+[patch."https://github.com/storytold/deckcraft"]
+deckcraft-anim = { path = "craft/deckcraft-xms/crates/anim" }
+deckcraft-color = { path = "craft/deckcraft-xms/crates/color" }
+deckcraft-fonts = { path = "craft/deckcraft-xms/crates/fonts" }
+deckcraft-geom = { path = "craft/deckcraft-xms/crates/geom" }
+deckcraft-model = { path = "craft/deckcraft-xms/crates/model" }
+deckcraft-pdf = { path = "craft/deckcraft-xms/crates/pdf" }
+deckcraft-pptx = { path = "craft/deckcraft-xms/crates/pptx" }
+deckcraft-render = { path = "craft/deckcraft-xms/crates/render" }
+deckcraft-text = { path = "craft/deckcraft-xms/crates/text" }

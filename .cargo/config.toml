@@ -1,0 +1,2 @@
+# macOS build settings. The Windows file pointed at .build-tools/libclang and a Visual Studio CMake generator;
+# neither applies here. Xcode Command Line Tools provide libclang and clang; CMake comes from Homebrew.

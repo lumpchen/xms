@@ -1,0 +1,26 @@
+[package]
+name = "xms-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "xms"
+path = "src/main.rs"
+
+[dependencies]
+xms-core = { path = "../xms-core" }
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+serde_json = "1"
+
+[features]
+# PDF text comes from PdfCraft, so a build that reads PDFs needs it
+default = ["pdf-edit"]
+pptx-preview = ["xms-core/pptx-preview"]
+pdf-preview = ["xms-core/pdf-preview"]
+pdf-edit = ["xms-core/pdf-edit"]
+image-preview = ["xms-core/image-preview"]
+word-preview = ["xms-core/word-preview"]
+excel-preview = ["xms-core/excel-preview"]
+paddle-ocr = ["xms-core/paddle-ocr"]
