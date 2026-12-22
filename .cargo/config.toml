@@ -1,2 +1,6 @@
 # macOS build settings. The Windows file pointed at .build-tools/libclang and a Visual Studio CMake generator;
 # neither applies here. Xcode Command Line Tools provide libclang and clang; CMake comes from Homebrew.
+# The prebuilt ONNX Runtime and llama.cpp objects target macOS 13.4; compile C/C++ build scripts
+# against that minimum too (app/src-tauri/build.rs links clang_rt and sets the app's link target).
+[env]
+MACOSX_DEPLOYMENT_TARGET = "13.4"
