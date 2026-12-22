@@ -2,7 +2,7 @@
 
 xms 是一个离线桌面文档助手：把本机文件夹里的 PDF、Word、PowerPoint、Excel、图片和文本收进一个本地索引，可以搜索、预览、打标签，用本地或在线模型问答，并能直接编辑文档、给 PDF 加水印（含隐形水印）和追溯泄露。
 
-本文描述当前代码的实际结构，写给要维护或扩展它的开发者。更早的 `README.md` 和 `DESIGN.md` 是项目初期的设计稿，部分内容已过时（例如只写了 Tesseract OCR，没有 PaddleOCR；"app 待建"）。
+本文描述当前代码的实际结构，写给要维护或扩展它的开发者。更早的 [`README.md`](../README.md) 和 [`docs/DESIGN.md`](DESIGN.md) 是项目初期的设计稿，部分内容已过时（例如只写了 Tesseract OCR，没有 PaddleOCR；"app 待建"）。
 
 ## 1. 技术栈
 

@@ -47,4 +47,4 @@ Cargo.toml/build files; keep `craft/` where it is.
 - `crates/xms-core/src/extract/ocr.rs` has a Windows-only block (`#[cfg(windows)]`).
 - The app icon set includes `icon.icns`. Code signing and notarisation are not configured, so
   Gatekeeper may warn when opening a locally built `.app`/`.dmg` downloaded from elsewhere.
-- More about the architecture: [docs/technical-overview.md](docs/technical-overview.md).
+- More about the architecture: [technical-overview.md](technical-overview.md).

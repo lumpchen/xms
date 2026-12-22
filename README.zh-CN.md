@@ -188,7 +188,7 @@ curl https://sh.rustup.rs -sSf | sh
 ```
 
 - Apple Silicon 上编译 `llm` feature 时 llama.cpp 会启用 Metal，需要 `xcrun metal` 编译器：仅安装 Command Line Tools 时可能缺少它，请安装完整 Xcode（或新版 Xcode 的 Metal Toolchain）并设置 `xcode-select -s /Applications/Xcode.app`。
-- 详细说明见 [BUILD-MACOS.md](BUILD-MACOS.md)。
+- 详细说明见 [BUILD-MACOS.md](docs/BUILD-MACOS.md)。
 
 ### 桌面应用
 

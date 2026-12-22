@@ -188,7 +188,7 @@ curl https://sh.rustup.rs -sSf | sh
 ```
 
 - On Apple Silicon the `llm` feature makes llama.cpp enable Metal, which needs the `xcrun metal` compiler. Command Line Tools alone may lack it; install full Xcode (or the Metal Toolchain for newer Xcode) and run `xcode-select -s /Applications/Xcode.app`.
-- See [BUILD-MACOS.md](BUILD-MACOS.md) for more details.
+- See [BUILD-MACOS.md](docs/BUILD-MACOS.md) for more details.
 
 ### Desktop app
 

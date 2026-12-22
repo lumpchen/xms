@@ -2,7 +2,7 @@
 
 在本机管理和处理文档：指定目录 → 收集文件 → 提取元数据和文本（含 OCR）→ 打标签 → 本地搜索，再往上是预览、问答、编辑和水印。**不依赖任何网络服务**；只有用户主动下载模型或选用在线模型时才联网。
 
-实现细节（模块、数据库、命令、构建）见 [docs/technical-overview.md](docs/technical-overview.md)。
+实现细节（模块、数据库、命令、构建）见 [technical-overview.md](technical-overview.md)。
 
 ## 技术栈
 
