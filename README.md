@@ -2,7 +2,9 @@
 
 **Offline desktop document assistant**: collect PDFs, Word, PowerPoint, Excel, images and text from local folders into a local index. Search, tag, preview, find text, ask questions, edit documents directly, add visible/invisible PDF watermarks and trace leaks.
 
-Everything runs offline except when you explicitly download a model or call an online model API.
+**Fully offline and private by default.** Indexing, search, preview, OCR (built-in PaddleOCR), editing, watermarking and Q&A with local GGUF models all run entirely on your computer — your documents never leave the machine, and these features work with no network connection.
+
+Online LLM APIs are supported as an **optional** choice for Q&A. When you choose an online model, your question and the retrieved document passages are uploaded to that API endpoint; local models and all other features stay completely offline.
 
 [简体中文](README.zh-CN.md) | English
 
@@ -45,7 +47,7 @@ Everything runs offline except when you explicitly download a model or call an o
 
 - Built-in **llama.cpp** runs GGUF models directly on your machine with no network connection.
 - In **Settings → Models** you can download Qwen2.5 1.5B / 3B / 7B Instruct (Q4_K_M) with one click, or place a `.gguf` file in the models folder yourself; downloads use Hugging Face by default and support the hf-mirror.com mirror.
-- You can also configure any OpenAI-compatible online model service (OpenAI, DeepSeek, Moonshot, Qwen/DashScope, Ollama, etc.).
+- You can also configure any OpenAI-compatible online model service (OpenAI, DeepSeek, Moonshot, Qwen/DashScope, Ollama, etc.). This is optional: when Q&A uses an online model, the question and retrieved document passages are sent to the configured API so the provider can generate the answer — use a local model for confidential documents to keep all data offline.
 - Q&A flow: first retrieve relevant passages from the document full-text index (optionally adding vector search), then let the model answer; `[1]` citations in answers jump to the original page; Q&A history is saved.
 - An optional `bge-m3` embedding model creates vectors for document chunks so retrieval can match by meaning rather than only by words.
 
@@ -61,7 +63,7 @@ Everything runs offline except when you explicitly download a model or call an o
 - **Settings → Folders**: add/remove source folders; choose extensions per folder; rescan; view per-folder statistics by format/status and failure reasons.
 - **Settings → Indexing**: large file threshold (default 64 MB), pages indexed for large files (default 30), Word/Excel body size (default 8 MB); saving automatically rescans affected documents. Files above the threshold only have their first pages indexed (the start of the body for Word/Excel); even larger files keep only name and metadata.
 - **Settings → Fonts**: add extra font folders so previews render fonts missing on the system.
-- **Settings → Models**: download/choose local models, configure and test online APIs, embedding model settings.
+- **Settings → Models**: download/choose local models (fully offline), or optionally configure and test online APIs (Q&A with an online model uploads questions and retrieved passages to that service), plus embedding model settings.
 - **Settings → Watermark key**: the 32-byte key used to embed and read the invisible fingerprint in watermarked PDF copies. It shows the key ID (used to tell two keys apart) and lets you export/import the key for backup or moving to another computer. The same key is required to **trace leaks**: use **Trace leak** in the sidebar (or `xms trace <image|pdf>`) on a leaked screenshot or PDF to read the hidden delivery ID and look up the recipient in the delivery records. Key files and database entries are stored in plain text, and swapping to a different key means watermarks made with the old key can no longer be recognised until that key is imported again.
 - **Settings → Language**: switch the interface between 中文 and English.
 
@@ -120,7 +122,7 @@ Everything runs offline except when you explicitly download a model or call an o
 
 ### 6. Q&A and models
 
-1. **Settings → Models**: choose and download a local model (or place a `.gguf` file into the `models/` folder in the app data directory), or fill in the online API address, model name and API key.
+1. **Settings → Models**: choose and download a local model (fully offline; or place a `.gguf` file into the `models/` folder in the app data directory), or fill in the online API address, model name and API key. Only when an online model is selected does Q&A send the question and retrieved passages to that API.
 2. Type a question in the top search box and click **✦ Ask** or press Enter; answers cite `[1]` references that jump to the corresponding document page.
 3. **Settings → Models → Semantic search**: download the `bge-m3` embedding model and enable vector backfill to improve meaning-based retrieval.
 
