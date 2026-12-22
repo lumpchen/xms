@@ -62,7 +62,8 @@ Everything runs offline except when you explicitly download a model or call an o
 - **Settings → Indexing**: large file threshold (default 64 MB), pages indexed for large files (default 30), Word/Excel body size (default 8 MB); saving automatically rescans affected documents. Files above the threshold only have their first pages indexed (the start of the body for Word/Excel); even larger files keep only name and metadata.
 - **Settings → Fonts**: add extra font folders so previews render fonts missing on the system.
 - **Settings → Models**: download/choose local models, configure and test online APIs, embedding model settings.
-- **Settings → Watermark key**, **Settings → Language** (中文 / English).
+- **Settings → Watermark key**: the 32-byte key used to embed and read the invisible fingerprint in watermarked PDF copies. It shows the key ID (used to tell two keys apart) and lets you export/import the key for backup or moving to another computer. The same key is required to **trace leaks**: use **Trace leak** in the sidebar (or `xms trace <image|pdf>`) on a leaked screenshot or PDF to read the hidden delivery ID and look up the recipient in the delivery records. Key files and database entries are stored in plain text, and swapping to a different key means watermarks made with the old key can no longer be recognised until that key is imported again.
+- **Settings → Language**: switch the interface between 中文 and English.
 
 ---
 
