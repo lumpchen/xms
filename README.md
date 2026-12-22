@@ -6,7 +6,7 @@
 
 Online LLM APIs are supported as an **optional** choice for Q&A. When you choose an online model, your question and the retrieved document passages are uploaded to that API endpoint; local models and all other features stay completely offline.
 
-[简体中文](README.zh-CN.md) | English
+[简体中文](docs/README.zh-CN.md) | English
 
 ---
 

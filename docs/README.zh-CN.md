@@ -6,7 +6,7 @@
 
 同时也支持可选的在线 LLM API：只有当你主动选择在线模型进行问答时，问题文本和检索到的文档片段才会发送到你配置的 API 地址；使用本地模型或其余所有功能时，数据始终留在本机。
 
-简体中文 | [English](README.md)
+简体中文 | [English](../README.md)
 
 ---
 
@@ -188,7 +188,7 @@ curl https://sh.rustup.rs -sSf | sh
 ```
 
 - Apple Silicon 上编译 `llm` feature 时 llama.cpp 会启用 Metal，需要 `xcrun metal` 编译器：仅安装 Command Line Tools 时可能缺少它，请安装完整 Xcode（或新版 Xcode 的 Metal Toolchain）并设置 `xcode-select -s /Applications/Xcode.app`。
-- 详细说明见 [BUILD-MACOS.md](docs/BUILD-MACOS.md)。
+- 详细说明见 [BUILD-MACOS.md](BUILD-MACOS.md)。
 
 ### 桌面应用
 
@@ -269,6 +269,6 @@ cd app && npx tsc --noEmit
 
 ## 技术文档与依赖
 
-- 架构、模块、数据库和 Tauri 命令说明：[docs/technical-overview.md](docs/technical-overview.md)
+- 架构、模块、数据库和 Tauri 命令说明：[docs/technical-overview.md](technical-overview.md)
 - 文档渲染/编辑基于 storytold 的开源 Rust 项目：`craft-libs`、`pdfcraft`、`wordcraft`、`deckcraft`、`gridcraft`（固定提交引入，见根 `Cargo.toml`）；`craft/` 中保存了本地补丁副本。
 - 许可证：[MIT](Cargo.toml)
