@@ -25,4 +25,9 @@ anyhow = "1"
 notify = "8"
 # online model APIs and model downloads; the OS certificate store is used so company proxies work
 ureq = { version = "3", features = ["json", "platform-verifier"] }
-xms-core = { path = "../../crates/xms-core", features = ["image-preview", "pdf-preview", "pdf-edit", "pptx-preview", "word-preview", "excel-preview", "llm", "paddle-ocr"] }
+xms-core = { path = "../../crates/xms-core", features = ["image-preview", "pdf-preview", "pdf-edit", "pptx-preview", "word-preview", "excel-preview", "llm"] }
+
+# ONNX Runtime no longer ships prebuilt Intel macOS binaries, so the Intel macOS build leaves out
+# PaddleOCR and uses the Tesseract fallback (install Tesseract for OCR on that build).
+[target.'cfg(not(all(target_os = "macos", target_arch = "x86_64")))'.dependencies]
+xms-core = { path = "../../crates/xms-core", features = ["paddle-ocr"] }
