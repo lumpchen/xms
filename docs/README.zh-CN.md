@@ -169,7 +169,32 @@ cargo run -p xms-cli -- trace 截图.png                          # 从泄露截
 | Windows x64（MSI 安装包，内置 PaddleOCR） | [xms_0.1.0_x64_en-US.msi](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) |
 | 全部发布版本 / Release 说明 | [GitHub Releases](https://github.com/lumpchen/xms/releases) |
 
-- macOS 安装包未做 Apple 公证，首次打开如被 macOS 拦截，可右键选择“打开”，或在“系统设置 → 隐私与安全性”中允许打开。
+### 安装说明：未签名程序与系统安全提示
+
+xms 是一个**完全可以运行的离线开源程序**。下面的提示仅因为我们没有购买 Apple Developer ID 公证和 Windows 代码签名证书，并不是程序损坏或不可用。
+
+**macOS**
+
+1. 打开 `.dmg`，把 **xms** 拖入 **Applications（应用程序）**，然后在应用程序中打开。
+2. 如果 macOS 提示“无法验证开发者”或“Apple 无法检查是否包含恶意软件”，打开 **系统设置 → 隐私与安全性**，滚动到“安全性”区域，点击 xms 旁边的 **仍要打开**，输入密码确认后再点 **打开**。较旧的 macOS 版本也可以右键应用选择 **打开**。
+3. 如果旧下载版本提示 “xms is damaged and can’t be opened（已损坏，无法打开）”，请删除旧文件并从 Release 页面重新下载最新 DMG（当前版本已做 ad-hoc 签名）。如果仍然提示，可以清除隔离属性后再打开：
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/xms.app
+   ```
+4. macOS 版本要求 macOS 13.4 或更高版本。
+
+**Windows**
+
+1. 运行 `xms_0.1.0_x64-setup.exe`（NSIS）或 `xms_0.1.0_x64_en-US.msi`。
+2. 如果 Windows SmartScreen 提示 **“Windows 已保护你的电脑”**，点击 **更多信息 → 仍要运行**。如果用户账户控制（UAC）提示发布者未知，选择 **是** 继续安装。
+3. 如果下载的安装包被阻止，右键文件 → **属性** → 勾选 **解除锁定** → **确定**，或在 PowerShell 中执行：
+   ```powershell
+   Unblock-File .\xms_0.1.0_x64-setup.exe
+   ```
+4. Windows 版本面向 Windows 10/11 x64。
+
+安装完成后，建索引、搜索、预览、OCR、编辑、水印以及本地模型问答**都不需要联网**——xms 可以完全离线运行，文档数据始终留在本机。
+
 - Linux 安装包暂未发布，可按下面步骤从源码编译。
 - 数据位置：
   - Windows：`%APPDATA%\com.xms.app\library.db`

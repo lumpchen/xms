@@ -169,7 +169,32 @@ Prebuilt installers are published on the project's Releases page:
 | Windows x64 (MSI installer, includes PaddleOCR) | [xms_0.1.0_x64_en-US.msi](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) |
 | All releases / release notes | [GitHub Releases](https://github.com/lumpchen/xms/releases) |
 
-- The macOS builds are not notarised; if macOS blocks the first launch, right-click the app and choose **Open**, or allow it in **System Settings → Privacy & Security**.
+### Installation notes: unsigned builds and security prompts
+
+xms is a **fully runnable, open-source offline program** — the warnings below are only because we do not pay for Apple Developer ID notarisation or a Windows code-signing certificate, not because the app is broken or unsafe.
+
+**macOS**
+
+1. Open the `.dmg`, drag **xms** into **Applications**, and open it from Applications.
+2. If macOS says xms is from an unidentified developer (or “Apple could not verify…”), open **System Settings → Privacy & Security**, scroll to the Security section, click **Open Anyway** for xms, authenticate, then click **Open**. On older macOS versions you can also right-click the app and choose **Open**.
+3. If an older download reports “xms is damaged and can’t be opened”, delete it and download the latest DMG from the Release page (the current builds are ad-hoc signed). If the warning persists, clear the quarantine attribute and open again:
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/xms.app
+   ```
+4. The macOS builds run on macOS 13.4 or newer.
+
+**Windows**
+
+1. Run `xms_0.1.0_x64-setup.exe` (NSIS) or `xms_0.1.0_x64_en-US.msi`.
+2. If Windows SmartScreen says **“Windows protected your PC”**, click **More info → Run anyway**. If User Account Control asks about an unknown publisher, choose **Yes** to continue installing.
+3. If the downloaded installer is blocked, right-click the file → **Properties** → check **Unblock** → **OK**, or run in PowerShell:
+   ```powershell
+   Unblock-File .\xms_0.1.0_x64-setup.exe
+   ```
+4. The Windows build targets x64 Windows 10/11.
+
+After installation, **no network connection is required** for indexing, search, preview, OCR, editing, watermarks or local-model Q&A — xms runs offline and keeps your documents on your computer.
+
 - Linux installers are not published yet; build from source using the steps below.
 - Data locations:
   - Windows: `%APPDATA%\com.xms.app\library.db`
