@@ -99,7 +99,7 @@ Online LLM APIs are supported as an **optional** choice for Q&A. When you choose
 ### 1. Add a folder and scan
 
 1. Click **Settings → Folders → Add folder…** at the bottom left and choose a local folder.
-2. In the dialog choose the file types to scan (all selected by default) and click **Start scanning**.
+2. In the dialog choose the file types to scan (`.pdf`, `.docx`, `.pptx`, `.xlsx` are selected by default; other types can be ticked manually) and click **Start scanning**.
 3. After scanning, filter by type/status/tags in the sidebar, or search file names, titles and body text in the search box at the top.
 4. Large-file limits can be changed in **Settings → Indexing**; saving automatically rescans affected documents.
 

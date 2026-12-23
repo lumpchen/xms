@@ -41,7 +41,7 @@ export default function App() {
   const [askTick, setAskTick] = useState(0);
   const [settingsTab, setSettingsTab] = useState<SettingsTab>("library");
   /** a folder picked in settings, waiting for the user to choose file types before it is added and scanned */
-  const [pendingSource, setPendingSource] = useState<{ path: string; types: string[] } | null>(null);
+  const [pendingSource, setPendingSource] = useState<{ path: string; types: string[]; initial: string[] } | null>(null);
   // a page picked from an answer's sources, shown instead of the search hit's page
   const [jump, setJump] = useState<{ id: number; page: number } | null>(null);
   const [total, setTotal] = useState(0);
@@ -224,7 +224,10 @@ export default function App() {
       const dir = await pickFolder();
       if (!dir) return;
       const types = await api.defaultExtensions();
-      setPendingSource({ path: dir, types });
+      // offer every supported type, but start with the four most common document types ticked
+      const preferred = new Set(["pdf", "docx", "pptx", "xlsx"]);
+      const initial = types.filter((e) => preferred.has(e.toLowerCase()));
+      setPendingSource({ path: dir, types, initial: initial.length ? initial : types });
     } catch (e) {
       setError(String(e));
     }
@@ -526,7 +529,7 @@ export default function App() {
         <SourceTypesDialog
           path={pendingSource.path}
           types={pendingSource.types}
-          initial={pendingSource.types}
+          initial={pendingSource.initial}
           onConfirm={confirmNewSource}
           onCancel={() => setPendingSource(null)}
         />
