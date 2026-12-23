@@ -41,7 +41,8 @@
       "../../models/paddle/": "paddle/"
     },
     "macOS": {
-      "signingIdentity": "-"
+      "signingIdentity": "-",
+      "minimumSystemVersion": "13.4"
     }
   }
 }

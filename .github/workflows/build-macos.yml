@@ -40,6 +40,8 @@ jobs:
         env:
           CARGO_TERM_COLOR: always
           CARGO_BUILD_JOBS: ${{ matrix.jobs }}
+          MACOSX_DEPLOYMENT_TARGET: "13.4"
+          CMAKE_OSX_DEPLOYMENT_TARGET: "13.4"
         run: |
           npm ci
           npx tauri build --bundles app
