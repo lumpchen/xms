@@ -21,7 +21,7 @@ permissions:
 jobs:
   macos-arm64:
     if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'arm64'
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 90
 
     steps:
