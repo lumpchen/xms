@@ -3,13 +3,13 @@ name: Build macOS DMGs
 on:
   workflow_dispatch:
     inputs:
-      arch:
-        description: "Architecture to build"
+      target:
+        description: "Target to build"
         type: choice
         default: all
         options:
           - all
-          - aarch64
+          - arm64
           - x64
   push:
     tags:
@@ -19,19 +19,9 @@ permissions:
   contents: write
 
 jobs:
-  build-macos:
-    if: github.event_name != 'workflow_dispatch' || inputs.arch == 'all' || inputs.arch == matrix.arch
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-latest
-            arch: aarch64
-            jobs: 2
-          - runner: macos-15-intel
-            arch: x64
-            jobs: 3
-    runs-on: ${{ matrix.runner }}
+  macos-arm64:
+    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'arm64'
+    runs-on: macos-latest
     timeout-minutes: 90
 
     steps:
@@ -45,20 +35,20 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - name: Build macOS app bundle
+      - name: Build macOS app bundle (arm64)
         working-directory: app
         env:
           CARGO_TERM_COLOR: always
-          CARGO_BUILD_JOBS: ${{ matrix.jobs }}
+          CARGO_BUILD_JOBS: 2
           MACOSX_DEPLOYMENT_TARGET: "13.4"
           CMAKE_OSX_DEPLOYMENT_TARGET: "13.4"
         run: |
           npm ci
           npx tauri build --bundles app
 
-      - name: Verify signature and create DMG
+      - name: Verify signature and create DMG (arm64)
         env:
-          ARCH: ${{ matrix.arch }}
+          ARCH: aarch64
         run: |
           APP=target/release/bundle/macos/xms.app
           codesign --verify --deep --strict --verbose=2 "$APP"
@@ -73,14 +63,72 @@ jobs:
           rm -rf "$STAGE"
           ls -lh "$DMG"
 
-      - name: Upload DMG as workflow artifact
+      - name: Upload arm64 DMG as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: xms-macos-${{ matrix.arch }}
+          name: xms-macos-aarch64
           path: target/release/bundle/dmg/xms_*.dmg
           if-no-files-found: error
 
-      - name: Attach DMG to GitHub Release (tag builds)
+      - name: Attach arm64 DMG to GitHub Release (tag builds)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: target/release/bundle/dmg/xms_*.dmg
+          fail_on_unmatched_files: true
+
+  macos-intel:
+    if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'x64'
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Build macOS app bundle (x64)
+        working-directory: app
+        env:
+          CARGO_TERM_COLOR: always
+          CARGO_BUILD_JOBS: 3
+          MACOSX_DEPLOYMENT_TARGET: "13.4"
+          CMAKE_OSX_DEPLOYMENT_TARGET: "13.4"
+        run: |
+          npm ci
+          npx tauri build --bundles app
+
+      - name: Verify signature and create DMG (x64)
+        env:
+          ARCH: x64
+        run: |
+          APP=target/release/bundle/macos/xms.app
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          lipo -info "$APP/Contents/MacOS/app"
+          STAGE="$(mktemp -d)"
+          cp -R "$APP" "$STAGE/"
+          ln -s /Applications "$STAGE/Applications"
+          mkdir -p target/release/bundle/dmg
+          VERSION=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
+          DMG="target/release/bundle/dmg/xms_${VERSION}_${ARCH}.dmg"
+          hdiutil create -volname "xms" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+          rm -rf "$STAGE"
+          ls -lh "$DMG"
+
+      - name: Upload x64 DMG as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xms-macos-x64
+          path: target/release/bundle/dmg/xms_*.dmg
+          if-no-files-found: error
+
+      - name: Attach x64 DMG to GitHub Release (tag builds)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
