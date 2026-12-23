@@ -21,7 +21,9 @@ permissions:
 jobs:
   macos-arm64:
     if: github.event_name != 'workflow_dispatch' || inputs.target == 'all' || inputs.target == 'arm64'
-    runs-on: macos-26
+    # GitHub-hosted arm64 macOS runners are unavailable to this repo (jobs queue and are
+    # cancelled after 15 minutes), so the arm64 app is cross-compiled on the Intel runner.
+    runs-on: macos-15-intel
     timeout-minutes: 90
 
     steps:
@@ -34,31 +36,34 @@ jobs:
           cache-dependency-path: app/package-lock.json
 
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin
 
-      - name: Build macOS app bundle (arm64)
+      - name: Build macOS app bundle (arm64, cross-compiled)
         working-directory: app
         env:
           CARGO_TERM_COLOR: always
-          CARGO_BUILD_JOBS: 2
+          CARGO_BUILD_JOBS: 3
           MACOSX_DEPLOYMENT_TARGET: "13.4"
           CMAKE_OSX_DEPLOYMENT_TARGET: "13.4"
+          CMAKE_OSX_ARCHITECTURES: arm64
         run: |
           npm ci
-          npx tauri build --bundles app
+          npx tauri build --target aarch64-apple-darwin --bundles app
 
       - name: Verify signature and create DMG (arm64)
         env:
           ARCH: aarch64
         run: |
-          APP=target/release/bundle/macos/xms.app
+          APP=target/aarch64-apple-darwin/release/bundle/macos/xms.app
           codesign --verify --deep --strict --verbose=2 "$APP"
           lipo -info "$APP/Contents/MacOS/app"
           STAGE="$(mktemp -d)"
           cp -R "$APP" "$STAGE/"
           ln -s /Applications "$STAGE/Applications"
-          mkdir -p target/release/bundle/dmg
+          mkdir -p target/aarch64-apple-darwin/release/bundle/dmg
           VERSION=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
-          DMG="target/release/bundle/dmg/xms_${VERSION}_${ARCH}.dmg"
+          DMG="target/aarch64-apple-darwin/release/bundle/dmg/xms_${VERSION}_${ARCH}.dmg"
           hdiutil create -volname "xms" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
           rm -rf "$STAGE"
           ls -lh "$DMG"
@@ -67,14 +72,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: xms-macos-aarch64
-          path: target/release/bundle/dmg/xms_*.dmg
+          path: target/aarch64-apple-darwin/release/bundle/dmg/xms_*.dmg
           if-no-files-found: error
 
       - name: Attach arm64 DMG to GitHub Release (tag builds)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: target/release/bundle/dmg/xms_*.dmg
+          files: target/aarch64-apple-darwin/release/bundle/dmg/xms_*.dmg
           fail_on_unmatched_files: true
 
   macos-intel:
