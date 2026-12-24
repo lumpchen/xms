@@ -154,6 +154,7 @@ export function DocxEditLayer({ dx, page, scale }: { dx: DocxEditor; page: numbe
       onMouseDown={(e) => {
         if (e.button !== 0) return;
         e.preventDefault();
+        e.stopPropagation(); // keep the viewer from starting a pan while selecting text on a zoomed page
         dx.inputRef.current?.focus();
         const p = point(e);
         if (!p) return;

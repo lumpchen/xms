@@ -711,7 +711,7 @@ export function PreviewViewer({ doc, page: initialPage, maxPage: knownMax, onClo
                   const el = bodyRef.current;
                   if (e.button !== 0 || !el || !(el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)) return;
                   // text, pictures, the editing layer and controls keep their own mouse handling
-                  if ((e.target as HTMLElement).closest(".sl-line, .sl-img, .pi-layer, .tb, button, input, select, textarea")) return;
+                  if ((e.target as HTMLElement).closest(".sl-line, .sl-img, .pi-layer, .dxl, .tb, button, input, select, textarea")) return;
                   panFrom.current = { x: e.clientX, y: e.clientY, left: el.scrollLeft, top: el.scrollTop };
                   setPanning(true);
                   e.preventDefault();
