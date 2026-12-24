@@ -5560,26 +5560,6 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "lopdf"
-version = "0.34.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c5c8ecfc6c72051981c0459f75ccc585e7ff67c70829560cda8e647882a9abff"
-dependencies = [
- "chrono",
- "encoding_rs",
- "flate2",
- "indexmap 2.14.2",
- "itoa",
- "log",
- "md-5 0.10.6",
- "nom 7.1.3",
- "rangemap",
- "rayon",
- "time",
- "weezl 0.1.12",
-]
-
-[[package]]
-name = "lopdf"
 version = "0.45.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bfffda0fe1ab0157e1a13c14bebd3f28671f2fccb7922f0722ec53926e6922d3"
@@ -6813,7 +6793,7 @@ dependencies = [
  "getrandom 0.4.3",
  "kurbo",
  "log",
- "lopdf 0.45.0",
+ "lopdf",
  "pdfcraft-cos",
  "pdfcraft-fonts",
  "pdfcraft-geom",
@@ -11329,7 +11309,6 @@ dependencies = [
  "image",
  "kurbo",
  "llama-cpp-2",
- "lopdf 0.34.0",
  "ort",
  "pdfcraft-cos",
  "pdfcraft-create",

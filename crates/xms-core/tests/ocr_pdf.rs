@@ -1,27 +1,34 @@
 ﻿#![cfg(feature = "pdf-preview")]
 
-use lopdf::{dictionary, Document, Object, Stream};
+use std::io::Write;
 use xms_core::extract::{extract, ocr::OcrConfig};
 
-/// A PDF of blank pages: nothing to extract as text, as a scan before OCR.
+/// A minimal PDF of blank pages written by hand (no PDF writing dependency):
+/// nothing to extract as text, as a scan before OCR.
 fn blank_pdf(path: &std::path::Path, pages: usize) {
-    let mut doc = Document::with_version("1.5");
-    let pages_id = doc.new_object_id();
-    let mut kids = vec![];
-    for _ in 0..pages {
-        let content = doc.add_object(Stream::new(dictionary! {}, vec![]));
-        let page = doc.add_object(dictionary! {
-            "Type" => "Page",
-            "Parent" => pages_id,
-            "Contents" => content,
-            "MediaBox" => vec![0.into(), 0.into(), 200.into(), 200.into()],
-        });
-        kids.push(Object::from(page));
+    let mut out: Vec<u8> = b"%PDF-1.5\n%\xE2\xE3\xCF\xD3\n".to_vec();
+    let n_objs = 2 + pages * 2;
+    let mut offsets = vec![0usize; n_objs + 1];
+    let mut add = |num: usize, body: &str| {
+        offsets[num] = out.len();
+        write!(out, "{num} 0 obj\n{body}\nendobj\n").unwrap();
+    };
+    add(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    let kids: Vec<String> = (0..pages).map(|i| format!("{} 0 R", 3 + i * 2)).collect();
+    add(2, &format!("<< /Type /Pages /Kids [{}] /Count {pages} >>", kids.join(" ")));
+    for i in 0..pages {
+        let page = 3 + i * 2;
+        let content = 4 + i * 2;
+        add(page, &format!("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 200 200] /Contents {content} 0 R >>"));
+        add(content, "<< /Length 0 >>\nstream\n\nendstream");
     }
-    doc.objects.insert(pages_id, Object::Dictionary(dictionary! { "Type" => "Pages", "Kids" => kids, "Count" => pages as i64 }));
-    let catalog = doc.add_object(dictionary! { "Type" => "Catalog", "Pages" => pages_id });
-    doc.trailer.set("Root", catalog);
-    doc.save(path).unwrap();
+    let xref_at = out.len();
+    write!(out, "xref\n0 {}\n0000000000 65535 f \n", n_objs + 1).unwrap();
+    for off in offsets.iter().skip(1) {
+        write!(out, "{off:010} 00000 n \n").unwrap();
+    }
+    write!(out, "trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref_at}\n%%EOF\n", n_objs + 1).unwrap();
+    std::fs::write(path, out).unwrap();
 }
 
 /// A stand-in for Tesseract that prints a fixed line, so the wiring (render, hand over, join) is tested without it.
