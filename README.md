@@ -175,6 +175,8 @@ xms is a **fully runnable, open-source offline program** — the warnings below 
 
 **macOS**
 
+![macOS installation steps](docs/install-macos.png)
+
 1. Open the `.dmg`, drag **xms** into **Applications**, and open it from Applications.
 2. If macOS says xms is from an unidentified developer (or “Apple could not verify…”), open **System Settings → Privacy & Security**, scroll to the Security section, click **Open Anyway** for xms, authenticate, then click **Open**. On older macOS versions you can also right-click the app and choose **Open**.
 3. If an older download reports “xms is damaged and can’t be opened”, delete it and download the latest DMG from the Release page (the current builds are ad-hoc signed). If the warning persists, clear the quarantine attribute and open again:
@@ -184,6 +186,8 @@ xms is a **fully runnable, open-source offline program** — the warnings below 
 4. The macOS builds run on macOS 13.4 or newer.
 
 **Windows**
+
+![Windows installation steps](docs/install-windows.png)
 
 1. Run `xms_0.1.0_x64-setup.exe` (NSIS) or `xms_0.1.0_x64_en-US.msi`.
 2. If Windows SmartScreen says **“Windows protected your PC”**, click **More info → Run anyway**. If User Account Control asks about an unknown publisher, choose **Yes** to continue installing.

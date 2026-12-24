@@ -175,6 +175,8 @@ xms 是一个**完全可以运行的离线开源程序**。下面的提示仅因
 
 **macOS**
 
+![macOS 安装步骤](install-macos.png)
+
 1. 打开 `.dmg`，把 **xms** 拖入 **Applications（应用程序）**，然后在应用程序中打开。
 2. 如果 macOS 提示“无法验证开发者”或“Apple 无法检查是否包含恶意软件”，打开 **系统设置 → 隐私与安全性**，滚动到“安全性”区域，点击 xms 旁边的 **仍要打开**，输入密码确认后再点 **打开**。较旧的 macOS 版本也可以右键应用选择 **打开**。
 3. 如果旧下载版本提示 “xms is damaged and can’t be opened（已损坏，无法打开）”，请删除旧文件并从 Release 页面重新下载最新 DMG（当前版本已做 ad-hoc 签名）。如果仍然提示，可以清除隔离属性后再打开：
@@ -184,6 +186,8 @@ xms 是一个**完全可以运行的离线开源程序**。下面的提示仅因
 4. macOS 版本要求 macOS 13.4 或更高版本。
 
 **Windows**
+
+![Windows 安装步骤](install-windows.png)
 
 1. 运行 `xms_0.1.0_x64-setup.exe`（NSIS）或 `xms_0.1.0_x64_en-US.msi`。
 2. 如果 Windows SmartScreen 提示 **“Windows 已保护你的电脑”**，点击 **更多信息 → 仍要运行**。如果用户账户控制（UAC）提示发布者未知，选择 **是** 继续安装。
