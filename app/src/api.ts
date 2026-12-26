@@ -314,12 +314,12 @@ export async function pickPdfPath(defaultName: string): Promise<string | null> {
 
 /** Ask where to save the watermark key file; null when cancelled. */
 export async function pickKeySavePath(defaultName: string): Promise<string | null> {
-  const r = await save({ defaultPath: defaultName, filters: [{ name: "xms key", extensions: ["txt"] }] });
+  const r = await save({ defaultPath: defaultName, filters: [{ name: "xms-app key", extensions: ["txt"] }] });
   return typeof r === "string" ? r : null;
 }
 
 export async function pickKeyFile(): Promise<string | null> {
-  const r = await open({ multiple: false, filters: [{ name: "xms key", extensions: ["txt"] }] });
+  const r = await open({ multiple: false, filters: [{ name: "xms-app key", extensions: ["txt"] }] });
   return typeof r === "string" ? r : null;
 }
 
@@ -357,7 +357,7 @@ export function pngToUrl(buf: ArrayBuffer): string | null {
 
 /** Yes/no confirmation. The Tauri dialog plugin replaces window.confirm with an async version, so use `ask`. */
 export async function confirmAction(message: string): Promise<boolean> {
-  if ("__TAURI_INTERNALS__" in window) return ask(message, { title: "xms", kind: "warning" });
+  if ("__TAURI_INTERNALS__" in window) return ask(message, { title: "xms-app", kind: "warning" });
   return window.confirm(message);
 }
 

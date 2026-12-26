@@ -45,7 +45,7 @@ export function Sidebar(p: Props) {
   return (
     <aside className="sidebar">
       <div className="brand">
-        xms <span className="muted">{t("{n} 个文件", { n: p.total })}</span>
+        xms-app <span className="muted">{t("{n} 个文件", { n: p.total })}</span>
       </div>
 
       <section>

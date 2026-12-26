@@ -90,7 +90,7 @@ export function SettingsDialog(p: Props) {
     api.forensicKeyId().then(setKeyId).catch((e) => setKeyNote(String(e)));
   }, [tab]);
   const exportKey = async () => {
-    const out = await pickKeySavePath("xms-watermark-key.txt");
+    const out = await pickKeySavePath("xms-app-watermark-key.txt");
     if (!out) return;
     try {
       await api.exportForensicKey(out);
@@ -139,8 +139,8 @@ export function SettingsDialog(p: Props) {
             {tab === "library" && (
               <>
                 <h3>{t("文件夹")}</h3>
-                <p className="hint">{t("xms 收集这些文件夹里的文档，供搜索和预览。")}</p>
-                {p.sources.length === 0 && <p className="hint">{t("添加一个文件夹，xms 会收集其中的文档。")}</p>}
+                <p className="hint">{t("xms-app 收集这些文件夹里的文档，供搜索和预览。")}</p>
+                {p.sources.length === 0 && <p className="hint">{t("添加一个文件夹，xms-app 会收集其中的文档。")}</p>}
                 {p.sources.length > 0 && (
                   <p className="stats-total">
                     {t("共 {n} 个文件", { n: total.files })} · {fmtSize(total.bytes)}

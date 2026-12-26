@@ -1,6 +1,6 @@
-# xms 技术文档
+# xms-app 技术文档
 
-xms 是一个离线桌面文档助手：把本机文件夹里的 PDF、Word、PowerPoint、Excel、图片和文本收进一个本地索引，可以搜索、预览、打标签，用本地或在线模型问答，并能直接编辑文档、给 PDF 加水印（含隐形水印）和追溯泄露。
+xms-app 是一个离线桌面文档助手：把本机文件夹里的 PDF、Word、PowerPoint、Excel、图片和文本收进一个本地索引，可以搜索、预览、打标签，用本地或在线模型问答，并能直接编辑文档、给 PDF 加水印（含隐形水印）和追溯泄露。
 
 本文描述当前代码的实际结构，写给要维护或扩展它的开发者。更早的 [`README.md`](../README.md) 和 [`docs/DESIGN.md`](DESIGN.md) 是项目初期的设计稿，部分内容已过时（例如只写了 Tesseract OCR，没有 PaddleOCR；"app 待建"）。
 
@@ -21,7 +21,7 @@ xms 是一个离线桌面文档助手：把本机文件夹里的 PDF、Word、Po
 ## 2. 目录结构
 
 ```
-xms/
+xms-app/
 ├─ Cargo.toml            工作区；第三方库的固定提交；deckcraft 的本地补丁
 ├─ crates/
 │  ├─ xms-core/          核心库（扫描、提取、索引、搜索、预览、编辑、水印、问答）
@@ -246,7 +246,7 @@ cargo test            # 全部（含 tests/ 下的集成测试）
 cd app; npx tauri build
 ```
 
-打包产物在 `target\release\bundle\`：`msi\xms_0.1.0_x64_en-US.msi` 和 `nsis\xms_0.1.0_x64-setup.exe`。安装包会带上 `models/paddle/` 的 OCR 模型和 `app/src-tauri/tesseract/` 目录（`tauri.conf.json` 的 `resources`）。后者目前只有一份 README，没有放 Tesseract 程序本身，所以 Tesseract 后备只在用户自己装了它（或设了 `XMS_TESSERACT`）时才有效。NSIS 包默认装到 `%LOCALAPPDATA%\xms`。
+打包产物在 `target\release\bundle\`：`msi\xms-app_0.1.0_x64_en-US.msi` 和 `nsis\xms-app_0.1.0_x64-setup.exe`。安装包会带上 `models/paddle/` 的 OCR 模型和 `app/src-tauri/tesseract/` 目录（`tauri.conf.json` 的 `resources`）。后者目前只有一份 README，没有放 Tesseract 程序本身，所以 Tesseract 后备只在用户自己装了它（或设了 `XMS_TESSERACT`）时才有效。NSIS 包默认装到 `%LOCALAPPDATA%\xms-app`。
 
 注意事项：
 
@@ -260,7 +260,7 @@ cd app; npx tauri build
 - 渲染和编辑库以 **固定提交的 git 依赖** 引入，版本集中写在根 `Cargo.toml` 的 `[workspace.dependencies]` 和 `[patch.crates-io]`。`craft-libs` 升级时，`craft-pdf` 和 `[patch.crates-io]` 里所有条目要一起改。
 - `craft/` 是这些源码的本地副本，方便阅读和打补丁。其中 `craft/deckcraft-xms` 是带 xms 改动的 DeckCraft，通过 `[patch."https://github.com/storytold/deckcraft"]` 指向本地路径，所以**构建会用到它**，不能删。主要改动：渲染输出里增加表格每个单元格的版面（`PlacedTable`、`PlacedCell`），即使单元格为空也排版，用于点击定位。
 - wordcraft 是固定提交 `700c309` 的 git 依赖（本地 `craft/wordcraft` 是另一个版本，仅供阅读）。
-- DeckCraft 自带的 AGENTS.md、CLAUDE.md 规则只适用于它自己的仓库，不适用于 xms。
+- DeckCraft 自带的 AGENTS.md、CLAUDE.md 规则只适用于它自己的仓库，不适用于 xms-app。
 
 ## 10. 环境变量
 

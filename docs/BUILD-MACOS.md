@@ -1,6 +1,6 @@
-# Building xms on macOS
+# Building xms-app on macOS
 
-xms builds and runs on macOS (Apple Silicon and Intel). The desktop app compiles the `llm` feature
+xms-app builds and runs on macOS (Apple Silicon and Intel). The desktop app compiles the `llm` feature
 (llama.cpp with Metal on Apple Silicon) and `paddle-ocr` (ONNX Runtime) by default.
 
 ## Prerequisites

@@ -4,9 +4,9 @@ use anyhow::Result;
 use clap::{Parser, Subcommand};
 use xms_core::{Library, SearchQuery, DEFAULT_EXTENSIONS};
 
-/// xms — offline personal document assistant (CLI front-end for xms-core)
+/// xms-app — offline personal document assistant (CLI front-end for xms-core)
 #[derive(Parser)]
-#[command(name = "xms", version)]
+#[command(name = "xms-app", version)]
 struct Cli {
     /// Library database file
     #[arg(long, env = "XMS_DB", default_value = "xms.db")]

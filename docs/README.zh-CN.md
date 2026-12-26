@@ -1,24 +1,24 @@
 <p align="center">
-  <img src="../app/src-tauri/icons/icon.png" alt="xms 图标" width="112" />
+  <img src="../app/src-tauri/icons/icon.png" alt="xms-app 图标" width="112" />
 </p>
 
-# xms
+# xms-app
 
 **离线桌面文档助手 · 本地文档 RAG 与文档工具集**
 
 我一直在做文档 RAG 相关的工作，工作电脑里积累了超过 20 GB 的文档：PDF、PPTX、DOCX、XLSX、Markdown 等各种格式，而且很多文件名和内容毫无关系。每次想找“上个月做的那个关于 RAG 技术发展趋势的 PPTX 放到哪里了”，都像大海捞针。Everything 这类只能搜文件名的工具解决不了；在线 RAG 系统虽然好用，但我既不想也不能把电脑里的文档全部上传到云系统，也不愿意为各种收费 SaaS 付费。
 
-所以我用 Claude 写了 **xms**：不挪动、不上传文件，直接给本机文档原来所在的目录建立本地索引，并且**默认完全离线运行**，数据始终留在本机。建索引、搜索、预览、内置 PaddleOCR 识别、编辑、水印以及使用本地 GGUF 模型的问答都在本机完成，无需联网。在线 LLM API 仅作为可选项：只有当你主动选择在线模型问答时，问题文本和检索到的文档片段才会发送到对应 API。
+所以我用 Claude 写了 **xms-app**：不挪动、不上传文件，直接给本机文档原来所在的目录建立本地索引，并且**默认完全离线运行**，数据始终留在本机。建索引、搜索、预览、内置 PaddleOCR 识别、编辑、水印以及使用本地 GGUF 模型的问答都在本机完成，无需联网。在线 LLM API 仅作为可选项：只有当你主动选择在线模型问答时，问题文本和检索到的文档片段才会发送到对应 API。
 
-**下载：** [macOS Apple Silicon](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [Windows x64 (.exe)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) · [Windows x64 (.msi)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) · [全部发布版本](https://github.com/lumpchen/xms/releases)
+**下载：** [macOS Apple Silicon](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_aarch64.dmg) · [macOS Intel](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64.dmg) · [Windows x64 (.exe)](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64-setup.exe) · [Windows x64 (.msi)](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64_en-US.msi) · [全部发布版本](https://github.com/lumpchen/xms-app/releases)
 
 简体中文 | [English](../README.md)
 
-![xms 界面截图](xms_cn.png)
+![xms-app 界面截图](xms_cn.png)
 
 ---
 
-## xms 能为你做什么
+## xms-app 能为你做什么
 
 1. **原地索引，自动更新**
    - 只需指定本机的文档目录，不需要挪动或上传文件
@@ -98,7 +98,7 @@
 - **设置 → 索引**：调整大文件阈值（默认 64 MB）、大文件索引页数（默认 30 页）、超大 Word/Excel 读取正文大小（默认 8 MB）；保存后会自动重新扫描受影响的文档。超过大文件阈值的文档只索引前几页（Word/Excel 为正文开头），更大的文件仅保留文件名和元数据。
 - **设置 → 字体**：添加额外字体文件夹，解决文档字体缺失时的预览渲染。
 - **设置 → 模型**：本地模型下载/选择（完全离线）；也可以选择配置并测试在线接口（使用在线模型问答时会把问题和检索到的片段上传到该服务）；以及嵌入模型设置。
-- **设置 → 水印密钥**：生成和识别 PDF 隐形水印指纹所用的 32 字节密钥。页面显示密钥标识（区分不同密钥）；可以导出密钥文件备份，或在新电脑/重装后导入。要**追溯泄露来源**必须使用同一把密钥：通过侧栏 **追查泄漏**（或命令行 `xms trace <截图|PDF>`）读取泄露截图/PDF 中隐藏的发放编号，再在发放记录里查出对应收件人、文件和发放时间。密钥文件和数据库中的密钥均为明文保存；更换成其他密钥后，旧密钥制作的水印将无法识别，需要重新导入旧密钥才能追溯。
+- **设置 → 水印密钥**：生成和识别 PDF 隐形水印指纹所用的 32 字节密钥。页面显示密钥标识（区分不同密钥）；可以导出密钥文件备份，或在新电脑/重装后导入。要**追溯泄露来源**必须使用同一把密钥：通过侧栏 **追查泄漏**（或命令行 `xms-app trace <截图|PDF>`）读取泄露截图/PDF 中隐藏的发放编号，再在发放记录里查出对应收件人、文件和发放时间。密钥文件和数据库中的密钥均为明文保存；更换成其他密钥后，旧密钥制作的水印将无法识别，需要重新导入旧密钥才能追溯。
 - **设置 → 语言**：在中文和 English 之间切换界面语言。
 
 ---
@@ -185,29 +185,29 @@ cargo run -p xms-cli -- trace 截图.png                          # 从泄露截
 
 ## 下载安装
 
-预编译安装包发布在项目的 [GitHub Releases](https://github.com/lumpchen/xms/releases) 页面：
+预编译安装包发布在项目的 [GitHub Releases](https://github.com/lumpchen/xms-app/releases) 页面：
 
 | 平台 | 下载 |
 |---|---|
-| macOS 13.4+（Apple Silicon / arm64，内置 PaddleOCR） | [xms_0.1.0_aarch64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) |
-| macOS 13.4+（Intel / x86_64，使用 Tesseract 后备 OCR） | [xms_0.1.0_x64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) |
-| Windows x64（NSIS 安装包，内置 PaddleOCR） | [xms_0.1.0_x64-setup.exe](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) |
-| Windows x64（MSI 安装包，内置 PaddleOCR） | [xms_0.1.0_x64_en-US.msi](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) |
-| 全部发布版本 / Release 说明 | [GitHub Releases](https://github.com/lumpchen/xms/releases) |
+| macOS 13.4+（Apple Silicon / arm64，内置 PaddleOCR） | [xms-app_0.1.0_aarch64.dmg](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_aarch64.dmg) |
+| macOS 13.4+（Intel / x86_64，使用 Tesseract 后备 OCR） | [xms-app_0.1.0_x64.dmg](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64.dmg) |
+| Windows x64（NSIS 安装包，内置 PaddleOCR） | [xms-app_0.1.0_x64-setup.exe](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64-setup.exe) |
+| Windows x64（MSI 安装包，内置 PaddleOCR） | [xms-app_0.1.0_x64_en-US.msi](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64_en-US.msi) |
+| 全部发布版本 / Release 说明 | [GitHub Releases](https://github.com/lumpchen/xms-app/releases) |
 
 ### 安装说明：未签名程序与系统安全提示
 
-xms 是一个**完全可以运行的离线开源程序**。下面的提示仅因为我们没有购买 Apple Developer ID 公证和 Windows 代码签名证书，并不是程序损坏或不可用。
+xms-app 是一个**完全可以运行的离线开源程序**。下面的提示仅因为我们没有购买 Apple Developer ID 公证和 Windows 代码签名证书，并不是程序损坏或不可用。
 
 **macOS**
 
 ![macOS 安装步骤](install-macos.png)
 
-1. 打开 `.dmg`，把 **xms** 拖入 **Applications（应用程序）**，然后在应用程序中打开。
-2. 如果 macOS 提示“无法验证开发者”或“Apple 无法检查是否包含恶意软件”，打开 **系统设置 → 隐私与安全性**，滚动到“安全性”区域，点击 xms 旁边的 **仍要打开**，输入密码确认后再点 **打开**。较旧的 macOS 版本也可以右键应用选择 **打开**。
-3. 如果旧下载版本提示 “xms is damaged and can’t be opened（已损坏，无法打开）”，请删除旧文件并从 Release 页面重新下载最新 DMG（当前版本已做 ad-hoc 签名）。如果仍然提示，可以清除隔离属性后再打开：
+1. 打开 `.dmg`，把 **xms-app** 拖入 **Applications（应用程序）**，然后在应用程序中打开。
+2. 如果 macOS 提示“无法验证开发者”或“Apple 无法检查是否包含恶意软件”，打开 **系统设置 → 隐私与安全性**，滚动到“安全性”区域，点击 xms-app 旁边的 **仍要打开**，输入密码确认后再点 **打开**。较旧的 macOS 版本也可以右键应用选择 **打开**。
+3. 如果旧下载版本提示 “xms-app is damaged and can’t be opened（已损坏，无法打开）”，请删除旧文件并从 Release 页面重新下载最新 DMG（当前版本已做 ad-hoc 签名）。如果仍然提示，可以清除隔离属性后再打开：
    ```sh
-   xattr -dr com.apple.quarantine /Applications/xms.app
+   xattr -dr com.apple.quarantine /Applications/xms-app.app
    ```
 4. macOS 版本要求 macOS 13.4 或更高版本。
 
@@ -215,15 +215,15 @@ xms 是一个**完全可以运行的离线开源程序**。下面的提示仅因
 
 ![Windows 安装步骤](install-windows.png)
 
-1. 运行 `xms_0.1.0_x64-setup.exe`（NSIS）或 `xms_0.1.0_x64_en-US.msi`。
+1. 运行 `xms-app_0.1.0_x64-setup.exe`（NSIS）或 `xms-app_0.1.0_x64_en-US.msi`。
 2. 如果 Windows SmartScreen 提示 **“Windows 已保护你的电脑”**，点击 **更多信息 → 仍要运行**。如果用户账户控制（UAC）提示发布者未知，选择 **是** 继续安装。
 3. 如果下载的安装包被阻止，右键文件 → **属性** → 勾选 **解除锁定** → **确定**，或在 PowerShell 中执行：
    ```powershell
-   Unblock-File .\xms_0.1.0_x64-setup.exe
+   Unblock-File .\xms-app_0.1.0_x64-setup.exe
    ```
 4. Windows 版本面向 Windows 10/11 x64。
 
-安装完成后，建索引、搜索、预览、OCR、编辑、水印以及本地模型问答**都不需要联网**——xms 可以完全离线运行，文档数据始终留在本机。
+安装完成后，建索引、搜索、预览、OCR、编辑、水印以及本地模型问答**都不需要联网**——xms-app 可以完全离线运行，文档数据始终留在本机。
 
 - Linux 安装包暂未发布，可按下面步骤从源码编译。
 - 数据位置：

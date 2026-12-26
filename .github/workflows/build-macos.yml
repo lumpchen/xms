@@ -55,7 +55,7 @@ jobs:
         env:
           ARCH: aarch64
         run: |
-          APP=target/aarch64-apple-darwin/release/bundle/macos/xms.app
+          APP=target/aarch64-apple-darwin/release/bundle/macos/xms-app.app
           codesign --verify --deep --strict --verbose=2 "$APP"
           lipo -info "$APP/Contents/MacOS/app"
           STAGE="$(mktemp -d)"
@@ -63,23 +63,23 @@ jobs:
           ln -s /Applications "$STAGE/Applications"
           mkdir -p target/aarch64-apple-darwin/release/bundle/dmg
           VERSION=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
-          DMG="target/aarch64-apple-darwin/release/bundle/dmg/xms_${VERSION}_${ARCH}.dmg"
-          hdiutil create -volname "xms" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+          DMG="target/aarch64-apple-darwin/release/bundle/dmg/xms-app_${VERSION}_${ARCH}.dmg"
+          hdiutil create -volname "xms-app" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
           rm -rf "$STAGE"
           ls -lh "$DMG"
 
       - name: Upload arm64 DMG as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: xms-macos-aarch64
-          path: target/aarch64-apple-darwin/release/bundle/dmg/xms_*.dmg
+          name: xms-app-macos-aarch64
+          path: target/aarch64-apple-darwin/release/bundle/dmg/xms-app_*.dmg
           if-no-files-found: error
 
       - name: Attach arm64 DMG to GitHub Release (tag builds)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: target/aarch64-apple-darwin/release/bundle/dmg/xms_*.dmg
+          files: target/aarch64-apple-darwin/release/bundle/dmg/xms-app_*.dmg
           fail_on_unmatched_files: true
 
   macos-intel:
@@ -113,7 +113,7 @@ jobs:
         env:
           ARCH: x64
         run: |
-          APP=target/release/bundle/macos/xms.app
+          APP=target/release/bundle/macos/xms-app.app
           codesign --verify --deep --strict --verbose=2 "$APP"
           lipo -info "$APP/Contents/MacOS/app"
           STAGE="$(mktemp -d)"
@@ -121,21 +121,21 @@ jobs:
           ln -s /Applications "$STAGE/Applications"
           mkdir -p target/release/bundle/dmg
           VERSION=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
-          DMG="target/release/bundle/dmg/xms_${VERSION}_${ARCH}.dmg"
-          hdiutil create -volname "xms" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
+          DMG="target/release/bundle/dmg/xms-app_${VERSION}_${ARCH}.dmg"
+          hdiutil create -volname "xms-app" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
           rm -rf "$STAGE"
           ls -lh "$DMG"
 
       - name: Upload x64 DMG as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: xms-macos-x64
-          path: target/release/bundle/dmg/xms_*.dmg
+          name: xms-app-macos-x64
+          path: target/release/bundle/dmg/xms-app_*.dmg
           if-no-files-found: error
 
       - name: Attach x64 DMG to GitHub Release (tag builds)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: target/release/bundle/dmg/xms_*.dmg
+          files: target/release/bundle/dmg/xms-app_*.dmg
           fail_on_unmatched_files: true

@@ -1,27 +1,27 @@
 <p align="center">
-  <img src="app/src-tauri/icons/icon.png" alt="xms icon" width="112" />
+  <img src="app/src-tauri/icons/icon.png" alt="xms-app icon" width="112" />
 </p>
 
-# xms
+# xms-app
 
 **Offline desktop document assistant · local document RAG and document toolkit**
 
 I work on document RAG. My work computer holds more than 20 GB of documents — PDFs, PPTX, DOCX, XLSX, Markdown and more — and many file names have nothing to do with their contents. Finding “that PPTX about RAG technology trends I made last month” is painful. File-name tools like Everything can't help, while online RAG services are easy to use but I neither want to nor can upload all my documents to the cloud, and I don't want to pay for SaaS subscriptions.
 
-So I built **xms** with Claude: it never moves or uploads your files. It indexes documents in the folders where they already live, and **runs fully offline by default** — your data stays on your computer. Indexing, search, preview, OCR (built-in PaddleOCR), editing, watermarking and Q&A with local GGUF models all run on-device without a network connection. An online LLM API is strictly optional: only when you explicitly choose an online model for Q&A are your question and retrieved document passages sent to that API.
+So I built **xms-app** with Claude: it never moves or uploads your files. It indexes documents in the folders where they already live, and **runs fully offline by default** — your data stays on your computer. Indexing, search, preview, OCR (built-in PaddleOCR), editing, watermarking and Q&A with local GGUF models all run on-device without a network connection. An online LLM API is strictly optional: only when you explicitly choose an online model for Q&A are your question and retrieved document passages sent to that API.
 
-**Download:** [macOS Apple Silicon](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [Windows x64 (.exe)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) · [Windows x64 (.msi)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) · [All releases](https://github.com/lumpchen/xms/releases)
+**Download:** [macOS Apple Silicon](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_aarch64.dmg) · [macOS Intel](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64.dmg) · [Windows x64 (.exe)](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64-setup.exe) · [Windows x64 (.msi)](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64_en-US.msi) · [All releases](https://github.com/lumpchen/xms-app/releases)
 
 [简体中文](docs/README.zh-CN.md) | English
 
-![xms screenshot](docs/xms_en.png)
+![xms-app screenshot](docs/xms_en.png)
 
 ---
 
-## What xms does for you
+## What xms-app does for you
 
 1. **Index in place, stay up to date**
-   - Point xms at folders on your computer — no moving or uploading files
+   - Point xms-app at folders on your computer — no moving or uploading files
    - Choose which document formats to index for each folder
    - Incremental indexing with automatic file-change detection; removing a folder also removes its index entries (files on disk stay untouched)
 2. **Broad document format support**
@@ -98,7 +98,7 @@ So I built **xms** with Claude: it never moves or uploads your files. It indexes
 - **Settings → Indexing**: large file threshold (default 64 MB), pages indexed for large files (default 30), Word/Excel body size (default 8 MB); saving automatically rescans affected documents. Files above the threshold only have their first pages indexed (the start of the body for Word/Excel); even larger files keep only name and metadata.
 - **Settings → Fonts**: add extra font folders so previews render fonts missing on the system.
 - **Settings → Models**: download/choose local models (fully offline), or optionally configure and test online APIs (Q&A with an online model uploads questions and retrieved passages to that service), plus embedding model settings.
-- **Settings → Watermark key**: the 32-byte key used to embed and read the invisible fingerprint in watermarked PDF copies. It shows the key ID (used to tell two keys apart) and lets you export/import the key for backup or moving to another computer. The same key is required to **trace leaks**: use **Trace leak** in the sidebar (or `xms trace <image|pdf>`) on a leaked screenshot or PDF to read the hidden delivery ID and look up the recipient in the delivery records. Key files and database entries are stored in plain text, and swapping to a different key means watermarks made with the old key can no longer be recognised until that key is imported again.
+- **Settings → Watermark key**: the 32-byte key used to embed and read the invisible fingerprint in watermarked PDF copies. It shows the key ID (used to tell two keys apart) and lets you export/import the key for backup or moving to another computer. The same key is required to **trace leaks**: use **Trace leak** in the sidebar (or `xms-app trace <image|pdf>`) on a leaked screenshot or PDF to read the hidden delivery ID and look up the recipient in the delivery records. Key files and database entries are stored in plain text, and swapping to a different key means watermarks made with the old key can no longer be recognised until that key is imported again.
 - **Settings → Language**: switch the interface between 中文 and English.
 
 ---
@@ -189,25 +189,25 @@ Prebuilt installers are published on the project's Releases page:
 
 | Platform | Download |
 |---|---|
-| macOS 13.4+ (Apple Silicon / arm64, includes PaddleOCR) | [xms_0.1.0_aarch64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) |
-| macOS 13.4+ (Intel / x86_64, Tesseract OCR fallback) | [xms_0.1.0_x64.dmg](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) |
-| Windows x64 (NSIS installer, includes PaddleOCR) | [xms_0.1.0_x64-setup.exe](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) |
-| Windows x64 (MSI installer, includes PaddleOCR) | [xms_0.1.0_x64_en-US.msi](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) |
-| All releases / release notes | [GitHub Releases](https://github.com/lumpchen/xms/releases) |
+| macOS 13.4+ (Apple Silicon / arm64, includes PaddleOCR) | [xms-app_0.1.0_aarch64.dmg](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_aarch64.dmg) |
+| macOS 13.4+ (Intel / x86_64, Tesseract OCR fallback) | [xms-app_0.1.0_x64.dmg](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64.dmg) |
+| Windows x64 (NSIS installer, includes PaddleOCR) | [xms-app_0.1.0_x64-setup.exe](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64-setup.exe) |
+| Windows x64 (MSI installer, includes PaddleOCR) | [xms-app_0.1.0_x64_en-US.msi](https://github.com/lumpchen/xms-app/releases/download/v0.1.0/xms-app_0.1.0_x64_en-US.msi) |
+| All releases / release notes | [GitHub Releases](https://github.com/lumpchen/xms-app/releases) |
 
 ### Installation notes: unsigned builds and security prompts
 
-xms is a **fully runnable, open-source offline program** — the warnings below are only because we do not pay for Apple Developer ID notarisation or a Windows code-signing certificate, not because the app is broken or unsafe.
+xms-app is a **fully runnable, open-source offline program** — the warnings below are only because we do not pay for Apple Developer ID notarisation or a Windows code-signing certificate, not because the app is broken or unsafe.
 
 **macOS**
 
 ![macOS installation steps](docs/install-macos.png)
 
-1. Open the `.dmg`, drag **xms** into **Applications**, and open it from Applications.
-2. If macOS says xms is from an unidentified developer (or “Apple could not verify…”), open **System Settings → Privacy & Security**, scroll to the Security section, click **Open Anyway** for xms, authenticate, then click **Open**. On older macOS versions you can also right-click the app and choose **Open**.
-3. If an older download reports “xms is damaged and can’t be opened”, delete it and download the latest DMG from the Release page (the current builds are ad-hoc signed). If the warning persists, clear the quarantine attribute and open again:
+1. Open the `.dmg`, drag **xms-app** into **Applications**, and open it from Applications.
+2. If macOS says xms-app is from an unidentified developer (or “Apple could not verify…”), open **System Settings → Privacy & Security**, scroll to the Security section, click **Open Anyway** for xms-app, authenticate, then click **Open**. On older macOS versions you can also right-click the app and choose **Open**.
+3. If an older download reports “xms-app is damaged and can’t be opened”, delete it and download the latest DMG from the Release page (the current builds are ad-hoc signed). If the warning persists, clear the quarantine attribute and open again:
    ```sh
-   xattr -dr com.apple.quarantine /Applications/xms.app
+   xattr -dr com.apple.quarantine /Applications/xms-app.app
    ```
 4. The macOS builds run on macOS 13.4 or newer.
 
@@ -215,15 +215,15 @@ xms is a **fully runnable, open-source offline program** — the warnings below 
 
 ![Windows installation steps](docs/install-windows.png)
 
-1. Run `xms_0.1.0_x64-setup.exe` (NSIS) or `xms_0.1.0_x64_en-US.msi`.
+1. Run `xms-app_0.1.0_x64-setup.exe` (NSIS) or `xms-app_0.1.0_x64_en-US.msi`.
 2. If Windows SmartScreen says **“Windows protected your PC”**, click **More info → Run anyway**. If User Account Control asks about an unknown publisher, choose **Yes** to continue installing.
 3. If the downloaded installer is blocked, right-click the file → **Properties** → check **Unblock** → **OK**, or run in PowerShell:
    ```powershell
-   Unblock-File .\xms_0.1.0_x64-setup.exe
+   Unblock-File .\xms-app_0.1.0_x64-setup.exe
    ```
 4. The Windows build targets x64 Windows 10/11.
 
-After installation, **no network connection is required** for indexing, search, preview, OCR, editing, watermarks or local-model Q&A — xms runs offline and keeps your documents on your computer.
+After installation, **no network connection is required** for indexing, search, preview, OCR, editing, watermarks or local-model Q&A — xms-app runs offline and keeps your documents on your computer.
 
 - Linux installers are not published yet; build from source using the steps below.
 - Data locations:
