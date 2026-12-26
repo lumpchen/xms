@@ -288,7 +288,7 @@ cargo build -p xms-cli
 cargo build -p xms-cli --features "pdf-preview pdf-edit pptx-preview word-preview excel-preview image-preview"
 ```
 
-`xms-core` features:
+The shared core lives in its own repository ([lumpchen/xms-core](https://github.com/lumpchen/xms-core)) and is fetched automatically as a pinned git dependency. xms-core features:
 
 | feature | purpose |
 |---|---|

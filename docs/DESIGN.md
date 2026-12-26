@@ -19,9 +19,9 @@
 ## 目录结构
 
 ```
-crates/xms-core   核心库（有单元测试和集成测试）
 crates/xms-cli    命令行前端，用于验证核心、脚本化
 app/              Tauri + React 桌面应用
+../xms-core       共享核心库（独立仓库，固定提交的 git 依赖；含单元测试和集成测试）
 craft/            第三方源码副本（含带 xms 改动的 DeckCraft，构建会用到）
 models/paddle/    OCR 模型
 docs/             技术文档

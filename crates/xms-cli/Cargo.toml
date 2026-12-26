@@ -9,7 +9,7 @@ name = "xms-app"
 path = "src/main.rs"
 
 [dependencies]
-xms-core = { path = "../xms-core" }
+xms-core = { git = "https://github.com/lumpchen/xms-core", rev = "668aff8ee704a82515141daaa08260cf4d15c0b2" }
 anyhow = "1"
 clap = { version = "4", features = ["derive", "env"] }
 serde_json = "1"

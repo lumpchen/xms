@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/xms-core", "crates/xms-cli", "app/src-tauri"]
+members = ["crates/xms-cli", "app/src-tauri"]
 # third-party source checkouts: path dependencies, not members
 exclude = ["craft"]
 
@@ -23,30 +23,11 @@ strip = true
 
 # Third-party Rust sources are pinned by commit, so every build is reproducible and nothing
 # depends on a checkout in a particular folder. Bump a pin together with a full test run.
-[workspace.dependencies]
-craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "f5bc55e24fb744a299333afbc0c6167f7e576841", features = ["raster"] }
-pdfcraft-organize = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
-pdfcraft-edit = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
-pdfcraft-create = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
-pdfcraft-engine = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
-pdfcraft-model = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
-pdfcraft-cos = { git = "https://github.com/storytold/pdfcraft", rev = "bc6ae04d8e5e011e2ca7cc5b9f6c1b2ba720713b" }
-wordcraft-doc = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
-wordcraft-docx = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
-wordcraft-layout = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
-wordcraft-fonts = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
-wordcraft-pdf = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
-wordcraft-render = { git = "https://github.com/storytold/wordcraft", rev = "700c309b6d6f8179019a7c5ed80546b71f399825" }
-deckcraft-model = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
-deckcraft-pptx = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
-deckcraft-fonts = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
-deckcraft-pdf = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
-deckcraft-render = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
-deckcraft-text = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
-deckcraft-anim = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
-deckcraft-color = { git = "https://github.com/storytold/deckcraft", rev = "0bc288e4f370ae27f4b698e154e77a5eb6180ca5" }
-gridcraft-engine = { git = "https://github.com/storytold/gridcraft", rev = "4d18aaad118ae21aee25f0e5a964af09d77e3bf9" }
-
+# xms-core (the shared core crate) is a pinned git dependency from
+# https://github.com/lumpchen/xms-core. Cargo ignores [patch] sections in dependency manifests,
+# so this workspace keeps the same patch blocks (and a copy of the patched craft/ sources) that
+# xms-core uses. Keep them in sync with xms-core's root Cargo.toml when bumping a pin.
+#
 # craft-pdf's reader/rasteriser need the patched hayro trees vendored in craft-libs
 # (Cargo ignores dependency-local patches, so they are repeated here). Same rev as craft-pdf.
 [patch.crates-io]

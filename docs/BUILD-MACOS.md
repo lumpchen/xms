@@ -44,7 +44,7 @@ Cargo.toml/build files; keep `craft/` where it is.
   (`brew install tesseract tesseract-lang`).
 - `.cargo/config.toml` contains macOS build settings; Windows-only libclang and Visual Studio
   generator settings were removed.
-- `crates/xms-core/src/extract/ocr.rs` has a Windows-only block (`#[cfg(windows)]`).
+- `xms-core`'s `src/extract/ocr.rs` has a Windows-only block (`#[cfg(windows)]`).
 - The app icon set includes `icon.icns`. Code signing and notarisation are not configured, so
   Gatekeeper may warn when opening a locally built `.app`/`.dmg` downloaded from elsewhere.
 - More about the architecture: [technical-overview.md](technical-overview.md).

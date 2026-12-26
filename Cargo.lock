@@ -11291,6 +11291,7 @@ dependencies = [
 [[package]]
 name = "xms-core"
 version = "0.1.0"
+source = "git+https://github.com/lumpchen/xms-core?rev=668aff8ee704a82515141daaa08260cf4d15c0b2#668aff8ee704a82515141daaa08260cf4d15c0b2"
 dependencies = [
  "anyhow",
  "craft-pdf 0.1.0 (git+https://github.com/storytold/craft-libs?rev=f5bc55e24fb744a299333afbc0c6167f7e576841)",
@@ -11322,7 +11323,6 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
- "tempfile",
  "walkdir",
  "wordcraft-doc",
  "wordcraft-docx",

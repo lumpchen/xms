@@ -288,7 +288,7 @@ cargo build -p xms-cli
 cargo build -p xms-cli --features "pdf-preview pdf-edit pptx-preview word-preview excel-preview image-preview"
 ```
 
-`xms-core` 的 feature：
+共享核心库在独立仓库 [lumpchen/xms-core](https://github.com/lumpchen/xms-core) 中维护，构建时作为固定提交的 git 依赖自动拉取。`xms-core` 的 feature：
 
 | feature | 作用 |
 |---|---|

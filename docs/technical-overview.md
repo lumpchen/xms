@@ -10,7 +10,7 @@ xms-app 是一个离线桌面文档助手：把本机文件夹里的 PDF、Word�
 |---|---|
 | 桌面壳 | Tauri 2（Rust） |
 | 前端 | React 19 + TypeScript + Vite |
-| 核心库 | Rust crate `xms-core`，与界面无关 |
+| 核心库 | Rust crate `xms-core`（独立仓库，按固定提交作为 git 依赖引用），与界面无关 |
 | 存储与搜索 | SQLite（rusqlite，内置编译）+ FTS5 trigram，WAL 模式 |
 | 文档渲染与编辑 | storytold 的 Rust 开源库：craft-libs（hayro PDF）、pdfcraft、wordcraft、deckcraft、gridcraft，按固定提交引入 |
 | OCR | PaddleOCR PP-OCRv4（ONNX Runtime）优先，Tesseract 作后备 |
@@ -24,9 +24,6 @@ xms-app 是一个离线桌面文档助手：把本机文件夹里的 PDF、Word�
 xms-app/
 ├─ Cargo.toml            工作区；第三方库的固定提交；deckcraft 的本地补丁
 ├─ crates/
-│  ├─ xms-core/          核心库（扫描、提取、索引、搜索、预览、编辑、水印、问答）
-│  │  ├─ src/            各模块，见第 4 节
-│  │  └─ tests/          集成测试
 │  └─ xms-cli/           命令行前端，用来脚本化和验证核心
 ├─ app/
 │  ├─ src/               React 前端
@@ -34,13 +31,12 @@ xms-app/
 │  └─ dist/              前端构建产物（可再生）
 ├─ craft/                第三方源码的本地副本（见第 9 节）
 ├─ models/paddle/        OCR 模型：det.onnx、cls.onnx、rec.onnx、keys.txt
-├─ assets/               应用资源
 ├─ tests/                样例文件，供手工和集成测试使用
 ├─ .build-tools/libclang bindgen 需要的 libclang.dll
 └─ docs/                 本文档
 ```
 
-工作区成员：`xms-core`、`xms-cli`、`app/src-tauri`。
+工作区成员：`xms-cli`、`app/src-tauri`。核心库 `xms-core` 独立维护在 https://github.com/lumpchen/xms-core ，本仓库通过固定提交的 git 依赖引用（Cargo.lock 记录具体提交）。
 
 ## 3. 总体架构
 
@@ -71,7 +67,7 @@ xms-app/
 - **原文件从不被改。** 所有编辑只改内存里的工作副本，保存一律"另存为新文件"。
 - **解析不可信文件时防崩溃。** 工作区不设 `panic = "abort"`，扫描和缩略图都用 `catch_unwind` 包住文档解析器，一个坏文件不会拖垮整个应用。
 
-## 4. 核心库模块（`crates/xms-core/src`）
+## 4. 核心库模块（`xms-core` 仓库 `src/`）
 
 ### 4.1 收集与索引
 
@@ -237,10 +233,12 @@ cargo check -p app
 cd app; npx tsc --noEmit
 
 # 测试
-cargo test --release -p xms-core --features pptx-preview --lib pptx_
-cargo test --release -p xms-core --features word-preview --lib docx_edit
-cargo test --release -p xms-core --lib key_tests
-cargo test            # 全部（含 tests/ 下的集成测试）
+cargo test            # 本仓库（xms-cli / app）
+# 核心库的测试在 xms-core 仓库里运行：
+# cargo test --release --features pptx-preview --lib pptx_
+# cargo test --release --features word-preview --lib docx_edit
+# cargo test --release --lib key_tests
+# cargo test            # 全部（含 tests/ 下的集成测试）
 
 # 打包安装程序
 cd app; npx tauri build
@@ -258,7 +256,7 @@ cd app; npx tauri build
 ## 9. 第三方源码与补丁
 
 - 渲染和编辑库以 **固定提交的 git 依赖** 引入，版本集中写在根 `Cargo.toml` 的 `[workspace.dependencies]` 和 `[patch.crates-io]`。`craft-libs` 升级时，`craft-pdf` 和 `[patch.crates-io]` 里所有条目要一起改。
-- `craft/` 是这些源码的本地副本，方便阅读和打补丁。其中 `craft/deckcraft-xms` 是带 xms 改动的 DeckCraft，通过 `[patch."https://github.com/storytold/deckcraft"]` 指向本地路径，所以**构建会用到它**，不能删。主要改动：渲染输出里增加表格每个单元格的版面（`PlacedTable`、`PlacedCell`），即使单元格为空也排版，用于点击定位。
+- `craft/` 是这些源码的本地副本，方便阅读和打补丁。其中 `craft/deckcraft-xms` 是带 xms 改动的 DeckCraft，通过 `[patch."https://github.com/storytold/deckcraft"]` 指向本地路径，所以**构建会用到它**，不能删。xms-core 仓库也带一份相同的 `craft/` 以便独立构建和测试；由于 Cargo 会忽略依赖清单里的 `[patch]`，本仓库根 `Cargo.toml` 也必须保留相同的 `[patch]` 段，升级这些固定提交时两边要一起改。主要改动：渲染输出里增加表格每个单元格的版面（`PlacedTable`、`PlacedCell`），即使单元格为空也排版，用于点击定位。
 - wordcraft 是固定提交 `700c309` 的 git 依赖（本地 `craft/wordcraft` 是另一个版本，仅供阅读）。
 - DeckCraft 自带的 AGENTS.md、CLAUDE.md 规则只适用于它自己的仓库，不适用于 xms-app。
 
