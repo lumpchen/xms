@@ -4,11 +4,11 @@
 
 # xms
 
-**Offline desktop document assistant**: collect PDFs, Word, PowerPoint, Excel, images and text from local folders into a local index. Search, tag, preview, find text, ask questions, edit documents directly, add visible/invisible PDF watermarks and trace leaks.
+**Offline desktop document assistant · local document RAG and document toolkit**
 
-**Fully offline and private by default.** Indexing, search, preview, OCR (built-in PaddleOCR), editing, watermarking and Q&A with local GGUF models all run entirely on your computer — your documents never leave the machine, and these features work with no network connection.
+I work on document RAG. My work computer holds more than 20 GB of documents — PDFs, PPTX, DOCX, XLSX, Markdown and more — and many file names have nothing to do with their contents. Finding “that PPTX about RAG technology trends I made last month” is painful. File-name tools like Everything can't help, while online RAG services are easy to use but I neither want to nor can upload all my documents to the cloud, and I don't want to pay for SaaS subscriptions.
 
-Online LLM APIs are supported as an **optional** choice for Q&A. When you choose an online model, your question and the retrieved document passages are uploaded to that API endpoint; local models and all other features stay completely offline.
+So I built **xms** with Claude: it never moves or uploads your files. It indexes documents in the folders where they already live, and **runs fully offline by default** — your data stays on your computer. Indexing, search, preview, OCR (built-in PaddleOCR), editing, watermarking and Q&A with local GGUF models all run on-device without a network connection. An online LLM API is strictly optional: only when you explicitly choose an online model for Q&A are your question and retrieved document passages sent to that API.
 
 **Download:** [macOS Apple Silicon](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [Windows x64 (.exe)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) · [Windows x64 (.msi)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) · [All releases](https://github.com/lumpchen/xms/releases)
 
@@ -18,7 +18,33 @@ Online LLM APIs are supported as an **optional** choice for Q&A. When you choose
 
 ---
 
-## What xms can do
+## What xms does for you
+
+1. **Index in place, stay up to date**
+   - Point xms at folders on your computer — no moving or uploading files
+   - Choose which document formats to index for each folder
+   - Incremental indexing with automatic file-change detection; removing a folder also removes its index entries (files on disk stay untouched)
+2. **Broad document format support**
+   - Office (DOCX / PPTX / XLSX), PDF, Markdown, plain text, images and more
+   - Scanned PDFs are automatically OCR'd and indexed
+3. **Keyword search, semantic search, tags and OCR**
+   - Filter by document tags and run fast keyword/full-text search across file names, titles and body text (Chinese substrings supported)
+   - Optional embedding model for semantic search, so you can find content by meaning rather than exact words
+   - Offline OCR with bundled PaddleOCR (Tesseract fallback) for scanned PDFs and images
+4. **Preview and powerful PDF tools**
+   - In-process preview for PDF, Word, PowerPoint, Excel, Markdown/text and images, with text find and highlighting
+   - Extensive PDF operations: page rotation, insertion, deletion, extraction and reordering; text and image editing; headers/footers; encryption
+   - Visible and invisible watermarks, delivery records and leak tracing from screenshots or PDFs
+5. **Office editing and PowerPoint presentations**
+   - Simple text, formatting, table, image and shape editing for DOCX and PPTX
+   - PPTX slide operations (copy, delete, reorder, hide) and presentation mode with transitions and build animations
+6. **Local AI Q&A and AI editing (depends on your computer's performance)**
+   - When your machine is capable, download lightweight GGUF models for document Q&A, semantic retrieval and conversational AI editing
+   - Optional OpenAI-compatible online APIs are also supported
+
+---
+
+## Feature details
 
 ### Collect, index and search
 

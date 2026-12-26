@@ -4,11 +4,11 @@
 
 # xms
 
-**离线桌面文档助手**：把本机文件夹里的 PDF、Word、PPT、Excel、图片和文本收进一个本地索引，支持搜索、标签、预览、文本查找、问答、直接编辑、PDF 可见/隐形水印与泄露追溯。
+**离线桌面文档助手 · 本地文档 RAG 与文档工具集**
 
-**默认完全离线，数据留在本机。** 建索引、搜索、预览、内置 PaddleOCR 识别、编辑、水印以及使用本地 GGUF 模型的问答全部在本机完成，文档不会离开你的电脑，无需联网即可使用。
+我一直在做文档 RAG 相关的工作，工作电脑里积累了超过 20 GB 的文档：PDF、PPTX、DOCX、XLSX、Markdown 等各种格式，而且很多文件名和内容毫无关系。每次想找“上个月做的那个关于 RAG 技术发展趋势的 PPTX 放到哪里了”，都像大海捞针。Everything 这类只能搜文件名的工具解决不了；在线 RAG 系统虽然好用，但我既不想也不能把电脑里的文档全部上传到云系统，也不愿意为各种收费 SaaS 付费。
 
-同时也支持可选的在线 LLM API：只有当你主动选择在线模型进行问答时，问题文本和检索到的文档片段才会发送到你配置的 API 地址；使用本地模型或其余所有功能时，数据始终留在本机。
+所以我用 Claude 写了 **xms**：不挪动、不上传文件，直接给本机文档原来所在的目录建立本地索引，并且**默认完全离线运行**，数据始终留在本机。建索引、搜索、预览、内置 PaddleOCR 识别、编辑、水印以及使用本地 GGUF 模型的问答都在本机完成，无需联网。在线 LLM API 仅作为可选项：只有当你主动选择在线模型问答时，问题文本和检索到的文档片段才会发送到对应 API。
 
 **下载：** [macOS Apple Silicon](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_aarch64.dmg) · [macOS Intel](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64.dmg) · [Windows x64 (.exe)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64-setup.exe) · [Windows x64 (.msi)](https://github.com/lumpchen/xms/releases/download/v0.1.0/xms_0.1.0_x64_en-US.msi) · [全部发布版本](https://github.com/lumpchen/xms/releases)
 
@@ -18,7 +18,33 @@
 
 ---
 
-## 能做什么
+## xms 能为你做什么
+
+1. **原地索引，自动更新**
+   - 只需指定本机的文档目录，不需要挪动或上传文件
+   - 支持为每个目录单独指定需要索引的文档格式
+   - 增量扫描并监听文件变化自动更新索引；移除目录会同步删除对应索引（磁盘文件不受影响）
+2. **支持多种文档格式**
+   - 支持 Office（DOCX / PPTX / XLSX）、PDF、Markdown、纯文本、图片等常见格式
+   - 扫描版 PDF 自动 OCR 后建立索引
+3. **关键词检索、语义检索、标签过滤与 OCR**
+   - 支持文档 tag 过滤，以及针对文件名、标题、正文的快速关键词全文检索（支持中文子串）
+   - 可选嵌入模型做 Semantic search，按意思找内容，而不只是匹配字面关键词
+   - 离线 OCR：内置 PaddleOCR，Tesseract 作为后备，覆盖扫描版 PDF 和图片
+4. **文档预览与强大的 PDF 工具**
+   - 进程内预览 PDF、Word、PowerPoint、Excel、Markdown/文本和图片，支持文本查找与高亮
+   - PDF 提供大量操作：页面旋转、插入、删除、提取、重排；文字和图片编辑；页眉页脚；加密保护
+   - 支持可见水印与隐形水印，记录发放信息，并从泄露的截图或 PDF 追溯对象
+5. **Office 编辑与 PPT 演示**
+   - DOCX / PPTX 支持简单的文字、格式、表格、图片和形状编辑
+   - PPTX 还支持幻灯片复制、删除、重排、隐藏，以及带转场和动画的演示放映
+6. **本地 AI 问答与 AI 编辑（取决于电脑性能）**
+   - 电脑性能足够时，可下载轻量级 GGUF 模型，进行本地文档问答、语义检索和对话式 AI 编辑
+   - 也支持可选的 OpenAI 兼容在线接口
+
+---
+
+## 功能详解
 
 ### 收集、索引与搜索
 
